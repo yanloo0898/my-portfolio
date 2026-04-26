@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 让网页在手机上正确缩放，实现响应式 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yanloo - 个人主页</title>
+
+  <style>
+    /* ========== 全局重置与基础样式 ========== */
+    /* 把所有元素的内外边距清零，避免不同浏览器的默认差异 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* 页面整体：深色背景 + 白色文字 + 统一字体 */
+    body {
+      background-color: #0f0f17;
+      color: #ffffff;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    /* 所有区块的共同宽度限制和居中 */
+    section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    /* ========== 顶部 Hero 区块 ========== */
+    .hero {
+      /* 垂直居中显示 */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      /* 最小高度占满屏幕，看起来更大气 */
+      min-height: 100vh;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      /* 紫蓝色文字 */
+      color: #6366f1;
+      /* 鼠标放上去变成小手，提示可点击 */
+      cursor: pointer;
+      /* 点击瞬间的过渡效果 */
+      transition: transform 0.2s;
+    }
+
+    /* 鼠标悬停时标题微微放大 */
+    .hero h1:hover {
+      transform: scale(1.05);
+    }
+
+    .hero p {
+      margin-top: 16px;
+      font-size: 18px;
+      color: #c0c0c0;
+    }
+
+    /* ========== 关于我 区块 ========== */
+    .about {
+      /* 左右排列，中间留空隙 */
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    /* 圆形头像占位 */
+    .avatar {
+      /* 固定宽高，做成正圆 */
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: #6366f1;
+      /* 让里面的字母居中 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: #ffffff;
+      /* 防止圆圈被压缩 */
+      flex-shrink: 0;
+    }
+
+    .about-text h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+      color: #6366f1;
+    }
+
+    .about-text p {
+      color: #d0d0d0;
+      font-size: 16px;
+    }
+
+    /* ========== 我的项目 区块 ========== */
+    .projects h2 {
+      font-size: 28px;
+      margin-bottom: 32px;
+      color: #6366f1;
+      text-align: center;
+    }
+
+    /* 卡片容器：Grid 三列横排 */
+    .project-grid {
+      display: grid;
+      /* 三列，每列等宽 */
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* 单个项目卡片 */
+    .project-card {
+      background-color: #1a1a24;
+      border-radius: 12px;
+      padding: 24px;
+      /* 鼠标悬停时有点悬浮感 */
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+    }
+
+    .project-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: #a0a0a0;
+      margin-bottom: 16px;
+    }
+
+    .project-card a {
+      color: #6366f1;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .project-card a:hover {
+      /* 鼠标悬停时加下划线 */
+      text-decoration: underline;
+    }
+
+    /* ========== 联系方式 区块 ========== */
+    .contact {
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 28px;
+      margin-bottom: 24px;
+      color: #6366f1;
+    }
+
+    .contact-list {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      font-size: 16px;
+      color: #d0d0d0;
+    }
+
+    .contact-item a {
+      color: #6366f1;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== 页脚 ========== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #606060;
+    }
+
+    /* ========== 响应式适配（手机端） ========== */
+    /* 当屏幕宽度小于 768px 时生效 */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      /* 关于我：手机端改成上下排列 */
+      .about {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      /* 项目卡片：手机端改成一列 */
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 1. 顶部 Hero ========== -->
+  <section class="hero">
+    <!-- 点击这个标题会触发 JS 弹窗 -->
+    <h1 id="nameTitle">yanloo</h1>
+    <p>一名正在学习 AI 编程的大学生</p>
+  </section>
+
+  <!-- ========== 2. 关于我 ========== -->
+  <section class="about">
+    <!-- 左边：圆形头像占位 -->
+    <div class="avatar">Y</div>
+    <!-- 右边：自我介绍文字 -->
+    <div class="about-text">
+      <h2>关于我</h2>
+      <p>
+        你好！我是 yanloo，一名对技术充满热情的大学生。
+        目前正在学习 AI 编程和前端开发，希望将来能创造出有趣又有用的产品。
+        这是我的第一个网页项目，未来会继续完善它。
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 3. 我的项目 ========== -->
+  <section class="projects">
+    <h2>我的项目</h2>
+    <div class="project-grid">
+      <!-- 卡片 1 -->
+      <div class="project-card">
+        <h3>项目 Alpha</h3>
+        <p>一个正在构思中的 AI 辅助工具，帮助提升日常学习效率。</p>
+        <a href="#">查看详情 →</a>
+      </div>
+      <!-- 卡片 2 -->
+      <div class="project-card">
+        <h3>项目 Beta</h3>
+        <p>基于 Web 的个人知识库，记录学习笔记与灵感。</p>
+        <a href="#">查看详情 →</a>
+      </div>
+      <!-- 卡片 3 -->
+      <div class="project-card">
+        <h3>项目 Gamma</h3>
+        <p>一个实验性的前端 Demo，探索动画与交互设计。</p>
+        <a href="#">查看详情 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. 联系方式 ========== -->
+  <section class="contact">
+    <h2>联系我</h2>
+    <div class="contact-list">
+      <div class="contact-item">
+        GitHub：
+        <!-- target="_blank" 让链接在新标签页打开 -->
+        <a href="https://github.com/yanloo0898" target="_blank">github.com/yanloo0898</a>
+      </div>
+      <div class="contact-item">
+        邮箱：
+        <a href="mailto:2768055048@qq.com">2768055048@qq.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 页脚 ========== -->
+  <footer>
+    © 2026 yanloo. 保留所有权利。
+  </footer>
+
+  <!-- ========== JavaScript 交互 ========== -->
+  <script>
+    // 获取页面中 id 为 "nameTitle" 的元素（即 yanloo 标题）
+    const title = document.getElementById('nameTitle');
+
+    // 给标题添加点击事件
+    title.addEventListener('click', function () {
+      // 弹出提示框
+      alert('你好，欢迎访问 🎉');
+    });
+  </script>
+
+</body>
+</html>
